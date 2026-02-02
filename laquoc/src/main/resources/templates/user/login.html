@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Đăng nhập</title>
+    <th:block th:replace="~{layout::link-css}"></th:block>
+    <th:block th:replace="~{layout::custom-css}"></th:block>
+    <link th:href="@{/css/login.css}" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-5 col-lg-4">
+          <div class="glass-card p-4 p-md-5">
+            <div class="text-center mb-4">
+              <div
+                class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3 shadow avatar-circle"
+              >
+                <i class="bi bi-person-lock fs-3"></i>
+              </div>
+              <h3 class="fw-bold text-dark">Chào mừng trở lại!</h3>
+              <p class="text-muted small">Vui lòng đăng nhập để tiếp tục</p>
+            </div>
+
+            <div
+              th:if="${param.error}"
+              class="alert alert-danger rounded-3 small text-center"
+            >
+              <i class="bi bi-exclamation-circle me-1"></i> Tên đăng nhập hoặc
+              mật khẩu sai
+            </div>
+
+            <form th:action="@{/login}" method="post">
+              <div class="form-floating mb-3">
+                <input
+                  type="text"
+                  class="form-control rounded-3"
+                  id="username"
+                  name="username"
+                  placeholder="name"
+                  required
+                />
+                <label for="username">Tên đăng nhập</label>
+              </div>
+              <div class="form-floating mb-4">
+                <input
+                  type="password"
+                  class="form-control rounded-3"
+                  id="password"
+                  name="password"
+                  placeholder="Pass"
+                  required
+                />
+                <label for="password">Mật khẩu</label>
+              </div>
+              <button
+                type="submit"
+                class="btn btn-primary w-100 py-3 rounded-3 shadow-sm mb-3"
+              >
+                Đăng Nhập
+              </button>
+            </form>
+
+            <div class="position-relative my-4">
+              <hr class="text-muted" />
+              <span
+                class="position-absolute top-50 start-50 translate-middle bg-white px-2 text-muted small"
+                >HOẶC</span
+              >
+            </div>
+
+            <a
+              href="/oauth2/authorization/google"
+              class="btn btn-light border w-100 py-2 rounded-3 d-flex align-items-center justify-content-center gap-2 mb-3"
+            >
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg"
+                alt="G"
+                width="20"
+              />
+              <span class="fw-medium text-secondary">Google</span>
+            </a>
+
+            <div class="text-center mt-4">
+              <p class="mb-0 text-muted">
+                Chưa có tài khoản?
+                <a
+                  th:href="@{/register}"
+                  class="text-primary fw-bold text-decoration-none"
+                  >Đăng ký ngay</a
+                >
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

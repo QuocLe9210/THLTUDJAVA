@@ -1,0 +1,116 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Đăng ký tài khoản</title>
+    <th:block th:replace="~{layout::link-css}"></th:block>
+    <th:block th:replace="~{layout::custom-css}"></th:block>
+    <style>
+      body {
+        background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding: 2rem 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+          <div class="glass-card p-4 p-md-5">
+            <div class="text-center mb-4">
+              <h3 class="fw-bold text-dark">Tạo tài khoản mới</h3>
+              <p class="text-muted small">
+                Tham gia cùng chúng tôi ngay hôm nay
+              </p>
+            </div>
+
+            <div th:if="${errors}" class="alert alert-danger rounded-3 small">
+              <ul class="mb-0 ps-3">
+                <li th:each="err : ${errors}" th:text="${err}"></li>
+              </ul>
+            </div>
+
+            <form th:action="@{/register}" th:object="${user}" method="post">
+              <div class="row g-2">
+                <div class="col-12 mb-2">
+                  <label class="form-label small fw-bold text-secondary"
+                    >Tên đăng nhập</label
+                  >
+                  <input
+                    type="text"
+                    th:field="*{username}"
+                    class="form-control rounded-3 py-2"
+                    title="Tên đăng nhập"
+                    placeholder="Tên đăng nhập"
+                    required
+                  />
+                </div>
+                <div class="col-12 mb-2">
+                  <label class="form-label small fw-bold text-secondary"
+                    >Email</label
+                  >
+                  <input
+                    type="email"
+                    th:field="*{email}"
+                    class="form-control rounded-3 py-2"
+                    title="Email"
+                    placeholder="Email"
+                    required
+                  />
+                </div>
+                <div class="col-12 mb-2">
+                  <label class="form-label small fw-bold text-secondary"
+                    >Số điện thoại</label
+                  >
+                  <input
+                    type="text"
+                    th:field="*{phone}"
+                    class="form-control rounded-3 py-2"
+                    title="Số điện thoại"
+                    placeholder="Số điện thoại"
+                    required
+                  />
+                </div>
+                <div class="col-12 mb-4">
+                  <label class="form-label small fw-bold text-secondary"
+                    >Mật khẩu</label
+                  >
+                  <input
+                    type="password"
+                    th:field="*{password}"
+                    class="form-control rounded-3 py-2"
+                    title="Mật khẩu"
+                    placeholder="Mật khẩu"
+                    required
+                  />
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                class="btn btn-success w-100 py-3 rounded-3 shadow-sm fw-bold"
+              >
+                Hoàn Tất Đăng Ký
+              </button>
+            </form>
+
+            <div class="text-center mt-4">
+              <p class="mb-0 text-muted">
+                Đã có tài khoản?
+                <a
+                  th:href="@{/login}"
+                  class="text-primary fw-bold text-decoration-none"
+                  >Đăng nhập</a
+                >
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
